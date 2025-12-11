@@ -221,9 +221,9 @@ canvas {
 /* Pixel Editor Side Panel */
 .pixel-editor-panel {
   position: fixed;
-  right: -450px;
+  right: -100%;
   top: 0;
-  width: 450px;
+  width: 100%;
   height: 100vh;
   background-color: white;
   box-shadow: -2px 0 10px rgba(0, 0, 0, 0.2);
@@ -330,9 +330,17 @@ canvas {
   padding: 20px;
   display: flex;
   justify-content: center;
-  align-items: flex-start;
+  align-items: center;
   background-color: #e0e0e0;
   overflow: auto;
+  position: relative;
+}
+
+.editor-canvas-wrapper {
+  position: relative;
+  display: inline-block;
+  max-height: calc(100vh - 300px);
+  max-width: 90vw;
 }
 
 #editorCanvas {
@@ -341,11 +349,11 @@ canvas {
   image-rendering: -moz-crisp-edges;
   image-rendering: crisp-edges;
   cursor: crosshair;
+  display: block;
+  /* Fit canvas to screen nicely */
+  max-height: 100%;
+  max-width: 100%;
+  height: auto;
+  width: auto;
 }
 
-#editorCanvas.grid-enabled {
-  background-image:
-    repeating-linear-gradient(0deg, transparent, transparent 1px, rgba(0, 0, 0, 0.1) 1px, rgba(0, 0, 0, 0.1) 2px),
-    repeating-linear-gradient(90deg, transparent, transparent 1px, rgba(0, 0, 0, 0.1) 1px, rgba(0, 0, 0, 0.1) 2px);
-  background-size: 1px 1px;
-}

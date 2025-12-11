@@ -23,12 +23,12 @@ export const elements = {
   editorDoneBtn: document.getElementById('editorDoneBtn'),
   pencilTool: document.getElementById('pencilTool'),
   eyedropperTool: document.getElementById('eyedropperTool'),
-  gridToggle: document.getElementById('gridToggle'),
   colorPicker: document.getElementById('colorPicker'),
   hexInput: document.getElementById('hexInput'),
   undoBtn: document.getElementById('undoBtn'),
   redoBtn: document.getElementById('redoBtn'),
   editorCanvas: document.getElementById('editorCanvas'),
+  editorCanvasWrapper: document.getElementById('editorCanvasWrapper'),
 };
 
 export function showSpinner() {

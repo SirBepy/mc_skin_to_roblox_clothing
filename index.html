@@ -99,9 +99,8 @@
 
         <div class="editor-tools">
             <div class="tool-group">
-                <button class="tool-btn active" id="pencilTool" title="Pencil">✏️</button>
-                <button class="tool-btn" id="eyedropperTool" title="Eyedropper">💧</button>
-                <button class="tool-btn" id="gridToggle" title="Toggle Grid">⊞</button>
+                <button class="tool-btn active" id="pencilTool" title="Pencil (Left Click)">✏️</button>
+                <button class="tool-btn" id="eyedropperTool" title="Eyedropper (Middle Click)">💧</button>
             </div>
 
             <div class="color-picker-group">
@@ -117,7 +116,9 @@
         </div>
 
         <div class="editor-canvas-container">
-            <canvas id="editorCanvas"></canvas>
+            <div class="editor-canvas-wrapper" id="editorCanvasWrapper">
+                <canvas id="editorCanvas"></canvas>
+            </div>
         </div>
     </div>
 
