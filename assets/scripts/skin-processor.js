@@ -1,5 +1,6 @@
 import { canvases, drawTemplate, addLabels } from './canvas.js';
-import { createMirroredImage, createFlippedImage } from './utils.js';
+import { createMirroredImage, createFlippedImage, createWidenedImage } from './utils.js';
+import { getSelectedCharacterType } from './ui.js';
 
 export function checkForNewSkinFormat(skinImg, skinConfig) {
   if (skinConfig.skinImageSize.height === 32) return false;
@@ -35,12 +36,14 @@ export function processMinecraftSkin(skinImg, skinConfig) {
 
 function drawSkinRegion(ctx, skinImg, region, hasNewFormat, allRegions) {
   const { drawRegion, skinMap, mirrorFromIfOld, flipAxis } = region;
+  const characterType = getSelectedCharacterType();
+  const isDefaultCharacter = characterType === 'default';
 
   if (!skinMap && mirrorFromIfOld) {
     const mirrorRegion = allRegions[mirrorFromIfOld];
     const mirrorSkinMap = mirrorRegion.skinMap;
 
-    const mirroredCanvas = createMirroredImage(
+    let mirroredCanvas = createMirroredImage(
       skinImg,
       mirrorSkinMap.x,
       mirrorSkinMap.y,
@@ -48,11 +51,18 @@ function drawSkinRegion(ctx, skinImg, region, hasNewFormat, allRegions) {
       mirrorSkinMap.h
     );
 
+    // Widen the mirrored image if needed for default character
+    if (isDefaultCharacter && (mirrorSkinMap.w === 4 || mirrorSkinMap.w === 8)) {
+      mirroredCanvas = createWidenedImage(mirroredCanvas, 0, 0, mirrorSkinMap.w, mirrorSkinMap.h);
+    }
+
+    const finalWidth = isDefaultCharacter && (mirrorSkinMap.w === 4 || mirrorSkinMap.w === 8) ? mirrorSkinMap.w + 2 : mirrorSkinMap.w;
+
     ctx.drawImage(
       mirroredCanvas,
       0,
       0,
-      mirrorSkinMap.w,
+      finalWidth,
       mirrorSkinMap.h,
       drawRegion.x,
       drawRegion.y,
@@ -63,7 +73,7 @@ function drawSkinRegion(ctx, skinImg, region, hasNewFormat, allRegions) {
     const mirrorRegion = allRegions[mirrorFromIfOld];
     const mirrorSkinMap = mirrorRegion.skinMap;
 
-    const mirroredCanvas = createMirroredImage(
+    let mirroredCanvas = createMirroredImage(
       skinImg,
       mirrorSkinMap.x,
       mirrorSkinMap.y,
@@ -71,11 +81,18 @@ function drawSkinRegion(ctx, skinImg, region, hasNewFormat, allRegions) {
       mirrorSkinMap.h
     );
 
+    // Widen the mirrored image if needed for default character
+    if (isDefaultCharacter && (mirrorSkinMap.w === 4 || mirrorSkinMap.w === 8)) {
+      mirroredCanvas = createWidenedImage(mirroredCanvas, 0, 0, mirrorSkinMap.w, mirrorSkinMap.h);
+    }
+
+    const finalWidth = isDefaultCharacter && (mirrorSkinMap.w === 4 || mirrorSkinMap.w === 8) ? mirrorSkinMap.w + 2 : mirrorSkinMap.w;
+
     ctx.drawImage(
       mirroredCanvas,
       0,
       0,
-      mirrorSkinMap.w,
+      finalWidth,
       mirrorSkinMap.h,
       drawRegion.x,
       drawRegion.y,
@@ -83,21 +100,44 @@ function drawSkinRegion(ctx, skinImg, region, hasNewFormat, allRegions) {
       drawRegion.h
     );
   } else if (flipAxis && skinMap) {
-    const flippedCanvas = createFlippedImage(skinImg, skinMap.x, skinMap.y, skinMap.w, skinMap.h, flipAxis);
+    let flippedCanvas = createFlippedImage(skinImg, skinMap.x, skinMap.y, skinMap.w, skinMap.h, flipAxis);
 
-    ctx.drawImage(flippedCanvas, 0, 0, skinMap.w, skinMap.h, drawRegion.x, drawRegion.y, drawRegion.w, drawRegion.h);
+    // Widen the flipped image if needed for default character
+    if (isDefaultCharacter && (skinMap.w === 4 || skinMap.w === 8)) {
+      flippedCanvas = createWidenedImage(flippedCanvas, 0, 0, skinMap.w, skinMap.h);
+    }
+
+    const finalWidth = isDefaultCharacter && (skinMap.w === 4 || skinMap.w === 8) ? skinMap.w + 2 : skinMap.w;
+
+    ctx.drawImage(flippedCanvas, 0, 0, finalWidth, skinMap.h, drawRegion.x, drawRegion.y, drawRegion.w, drawRegion.h);
   } else if (skinMap) {
-    ctx.drawImage(
-      skinImg,
-      skinMap.x,
-      skinMap.y,
-      skinMap.w,
-      skinMap.h,
-      drawRegion.x,
-      drawRegion.y,
-      drawRegion.w,
-      drawRegion.h
-    );
+    // For default character, widen regions with width of 4 or 8
+    if (isDefaultCharacter && (skinMap.w === 4 || skinMap.w === 8)) {
+      const widenedCanvas = createWidenedImage(skinImg, skinMap.x, skinMap.y, skinMap.w, skinMap.h);
+      ctx.drawImage(
+        widenedCanvas,
+        0,
+        0,
+        skinMap.w + 2,
+        skinMap.h,
+        drawRegion.x,
+        drawRegion.y,
+        drawRegion.w,
+        drawRegion.h
+      );
+    } else {
+      ctx.drawImage(
+        skinImg,
+        skinMap.x,
+        skinMap.y,
+        skinMap.w,
+        skinMap.h,
+        drawRegion.x,
+        drawRegion.y,
+        drawRegion.w,
+        drawRegion.h
+      );
+    }
   }
 }
 

@@ -1,6 +1,7 @@
 import { elements, downloadCanvas } from './ui.js';
 import { canvases, initCanvases, loadTemplates } from './canvas.js';
-import { setupFileUpload, setupDragAndDrop, setupUsernameFeature } from './file-handler.js';
+import { setupFileUpload, setupDragAndDrop, setupUsernameFeature, reprocessCurrentSkin } from './file-handler.js';
+import { initPixelEditor } from './pixel-editor.js';
 
 function onDownload(clothingType) {
   if (!canvases[clothingType])
@@ -23,6 +24,15 @@ function setupDownloadButtons() {
   elements.downloadPantsBtn.addEventListener('click', () => onDownload('pants'));
 }
 
+function setupCharacterTypeChange() {
+  elements.steveCharacterRadio.addEventListener('change', () => {
+    reprocessCurrentSkin();
+  });
+  elements.defaultCharacterRadio.addEventListener('change', () => {
+    reprocessCurrentSkin();
+  });
+}
+
 function init() {
   initCanvases();
   loadTemplates();
@@ -30,6 +40,8 @@ function init() {
   setupDownloadButtons();
   setupDragAndDrop();
   setupUsernameFeature();
+  setupCharacterTypeChange();
+  initPixelEditor();
 }
 
 init();

@@ -2,6 +2,10 @@ import { config } from './config.js';
 import { elements, showSpinner, hideSpinner, showError } from './ui.js';
 import { processMinecraftSkin } from './skin-processor.js';
 
+// Store current skin data for re-processing when character type changes
+let currentSkinImg = null;
+let currentSkinConfig = null;
+
 function getConfigForSkin(width, height) {
   const matchingFormat = config.skinFormats.find(
     (format) => format.skinImageSize.width === width && format.skinImageSize.height === height
@@ -12,6 +16,12 @@ function getConfigForSkin(width, height) {
   }
 
   return matchingFormat;
+}
+
+export function reprocessCurrentSkin() {
+  if (currentSkinImg && currentSkinConfig) {
+    processMinecraftSkin(currentSkinImg, currentSkinConfig);
+  }
 }
 
 export function setupFileUpload() {
@@ -46,6 +56,10 @@ function loadImageFromData(dataUrl) {
   img.onload = function () {
     try {
       const skinConfig = getConfigForSkin(img.width, img.height);
+
+      // Store current skin data for re-processing
+      currentSkinImg = img;
+      currentSkinConfig = skinConfig;
 
       elements.originalPreview.src = dataUrl;
       elements.previewSection.style.display = 'block';
@@ -137,6 +151,10 @@ async function fetchSkinFromUsername(username) {
     img.onload = function () {
       try {
         const skinConfig = getConfigForSkin(img.width, img.height);
+
+        // Store current skin data for re-processing
+        currentSkinImg = img;
+        currentSkinConfig = skinConfig;
 
         elements.originalPreview.src = img.src;
         elements.previewSection.style.display = 'block';

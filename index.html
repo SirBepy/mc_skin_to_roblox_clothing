@@ -30,6 +30,20 @@
             </div>
         </div>
 
+        <div class="character-type-section">
+            <h3>Character Type:</h3>
+            <div class="radio-group">
+                <label class="radio-option">
+                    <input type="radio" id="steveCharacter" name="characterType" value="steve" checked>
+                    <span>Steve Roblox Character</span>
+                </label>
+                <label class="radio-option">
+                    <input type="radio" id="defaultCharacter" name="characterType" value="default">
+                    <span>Default Roblox Character</span>
+                </label>
+            </div>
+        </div>
+
         <div class="username-section">
             <input type="text" id="usernameInput" placeholder="Enter Minecraft username">
             <button class="btn" id="fetchSkinBtn">Get Skin from Username</button>
@@ -55,7 +69,10 @@
             <div class="output-item">
                 <div>
                     <h3>Shirt Skin</h3>
-                    <button class="btn" id="downloadShirtBtn">Download</button>
+                    <div class="button-group">
+                        <button class="btn" id="downloadShirtBtn">Download</button>
+                        <button class="btn secondary" id="editShirtBtn">Edit</button>
+                    </div>
                 </div>
                 <canvas id="shirtCanvas"></canvas>
             </div>
@@ -63,10 +80,44 @@
             <div class="output-item">
                 <div>
                     <h3>Pants Skin</h3>
-                    <button class="btn" id="downloadPantsBtn">Download</button>
+                    <div class="button-group">
+                        <button class="btn" id="downloadPantsBtn">Download</button>
+                        <button class="btn secondary" id="editPantsBtn">Edit</button>
+                    </div>
                 </div>
                 <canvas id="pantsCanvas"></canvas>
             </div>
+        </div>
+    </div>
+
+    <!-- Pixel Editor Side Panel -->
+    <div id="pixelEditorPanel" class="pixel-editor-panel">
+        <div class="editor-header">
+            <h3 id="editorTitle">Edit Skin</h3>
+            <button class="btn" id="editorDoneBtn">Done</button>
+        </div>
+
+        <div class="editor-tools">
+            <div class="tool-group">
+                <button class="tool-btn active" id="pencilTool" title="Pencil">✏️</button>
+                <button class="tool-btn" id="eyedropperTool" title="Eyedropper">💧</button>
+                <button class="tool-btn" id="gridToggle" title="Toggle Grid">⊞</button>
+            </div>
+
+            <div class="color-picker-group">
+                <label>Color:</label>
+                <input type="color" id="colorPicker" value="#000000">
+                <input type="text" id="hexInput" value="#000000" maxlength="7" placeholder="#000000">
+            </div>
+
+            <div class="undo-redo-group">
+                <button class="btn secondary" id="undoBtn">Undo</button>
+                <button class="btn secondary" id="redoBtn">Redo</button>
+            </div>
+        </div>
+
+        <div class="editor-canvas-container">
+            <canvas id="editorCanvas"></canvas>
         </div>
     </div>
 

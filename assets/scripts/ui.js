@@ -13,6 +13,22 @@ export const elements = {
   errorMessage: document.getElementById('error-message'),
   outputContainer: document.getElementById('output-container'),
   showTemplateCheckbox: document.getElementById('show_roblox_template'),
+  steveCharacterRadio: document.getElementById('steveCharacter'),
+  defaultCharacterRadio: document.getElementById('defaultCharacter'),
+  // Pixel Editor elements
+  editShirtBtn: document.getElementById('editShirtBtn'),
+  editPantsBtn: document.getElementById('editPantsBtn'),
+  pixelEditorPanel: document.getElementById('pixelEditorPanel'),
+  editorTitle: document.getElementById('editorTitle'),
+  editorDoneBtn: document.getElementById('editorDoneBtn'),
+  pencilTool: document.getElementById('pencilTool'),
+  eyedropperTool: document.getElementById('eyedropperTool'),
+  gridToggle: document.getElementById('gridToggle'),
+  colorPicker: document.getElementById('colorPicker'),
+  hexInput: document.getElementById('hexInput'),
+  undoBtn: document.getElementById('undoBtn'),
+  redoBtn: document.getElementById('redoBtn'),
+  editorCanvas: document.getElementById('editorCanvas'),
 };
 
 export function showSpinner() {
@@ -33,4 +49,8 @@ export function downloadCanvas(filename, canvas) {
   link.download = filename;
   link.href = canvas.toDataURL('image/png');
   link.click();
+}
+
+export function getSelectedCharacterType() {
+  return elements.steveCharacterRadio.checked ? 'steve' : 'default';
 }

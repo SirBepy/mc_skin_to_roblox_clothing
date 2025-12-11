@@ -163,3 +163,189 @@ canvas {
   /* TODO: One day bring this back, maybe in another way, we will see... */
   display: none;
 }
+
+.character-type-section {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.character-type-section h3 {
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.radio-group {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  align-items: center;
+}
+
+.radio-option {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  padding: 10px 15px;
+  border: 2px solid #ccc;
+  border-radius: 5px;
+  transition: all 0.3s;
+}
+
+.radio-option:hover {
+  border-color: #ff7700;
+  background-color: #fff5ee;
+}
+
+.radio-option input[type="radio"] {
+  margin-right: 8px;
+  cursor: pointer;
+  width: 18px;
+  height: 18px;
+}
+
+.radio-option input[type="radio"]:checked + span {
+  color: #ff7700;
+  font-weight: bold;
+}
+
+.radio-option:has(input[type="radio"]:checked) {
+  border-color: #ff7700;
+  background-color: #fff5ee;
+}
+
+.button-group {
+  display: flex;
+  gap: 10px;
+}
+
+/* Pixel Editor Side Panel */
+.pixel-editor-panel {
+  position: fixed;
+  right: -450px;
+  top: 0;
+  width: 450px;
+  height: 100vh;
+  background-color: white;
+  box-shadow: -2px 0 10px rgba(0, 0, 0, 0.2);
+  transition: right 0.3s ease;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.pixel-editor-panel.open {
+  right: 0;
+}
+
+.editor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  background-color: #f9f9f9;
+  border-bottom: 2px solid #ddd;
+}
+
+.editor-header h3 {
+  margin: 0;
+  color: #333;
+}
+
+.editor-tools {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  background-color: #f9f9f9;
+  border-bottom: 2px solid #ddd;
+}
+
+.tool-group {
+  display: flex;
+  gap: 10px;
+}
+
+.tool-btn {
+  padding: 10px 15px;
+  border: 2px solid #ccc;
+  background-color: white;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 20px;
+  transition: all 0.3s;
+}
+
+.tool-btn:hover {
+  border-color: #ff7700;
+  background-color: #fff5ee;
+}
+
+.tool-btn.active {
+  border-color: #ff7700;
+  background-color: #ff7700;
+  color: white;
+}
+
+.color-picker-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.color-picker-group label {
+  font-weight: bold;
+  color: #333;
+}
+
+#colorPicker {
+  width: 50px;
+  height: 35px;
+  border: 2px solid #ccc;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+#hexInput {
+  padding: 8px;
+  border: 2px solid #ccc;
+  border-radius: 5px;
+  font-family: monospace;
+  font-size: 14px;
+  width: 100px;
+}
+
+#hexInput:focus {
+  outline: none;
+  border-color: #ff7700;
+}
+
+.undo-redo-group {
+  display: flex;
+  gap: 10px;
+}
+
+.editor-canvas-container {
+  flex: 1;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background-color: #e0e0e0;
+  overflow: auto;
+}
+
+#editorCanvas {
+  border: 2px solid #333;
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+  cursor: crosshair;
+}
+
+#editorCanvas.grid-enabled {
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 1px, rgba(0, 0, 0, 0.1) 1px, rgba(0, 0, 0, 0.1) 2px),
+    repeating-linear-gradient(90deg, transparent, transparent 1px, rgba(0, 0, 0, 0.1) 1px, rgba(0, 0, 0, 0.1) 2px);
+  background-size: 1px 1px;
+}
