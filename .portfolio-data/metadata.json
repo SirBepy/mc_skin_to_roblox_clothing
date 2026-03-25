@@ -1,0 +1,13 @@
+{
+  "title": "Minecraft to Roblox Skin Converter",
+  "shortDescription": "Browser-based tool that maps Minecraft character skin textures onto Roblox shirt and pants templates for direct upload.",
+  "type": "Web App",
+  "status": "in-progress",
+  "languages": ["HTML", "CSS", "JavaScript"],
+  "frameworks": [],
+  "liveUrl": "https://sirbepy.github.io/mc_skin_to_roblox_clothing/",
+  "mainImage": null,
+  "images": [],
+  "year": 2025,
+  "impressiveness": 3
+}

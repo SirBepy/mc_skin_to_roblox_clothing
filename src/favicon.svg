@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Orange background -->
+  <rect width="32" height="32" rx="6" fill="#ff7700"/>
+  <!-- Blocky Minecraft character silhouette -->
+  <!-- Head -->
+  <rect x="11" y="4" width="10" height="9" fill="white"/>
+  <!-- Body -->
+  <rect x="11" y="14" width="10" height="9" fill="white"/>
+  <!-- Left arm -->
+  <rect x="7" y="14" width="3" height="9" fill="white"/>
+  <!-- Right arm -->
+  <rect x="22" y="14" width="3" height="9" fill="white"/>
+  <!-- Left leg -->
+  <rect x="11" y="24" width="4" height="5" fill="white"/>
+  <!-- Right leg -->
+  <rect x="17" y="24" width="4" height="5" fill="white"/>
+</svg>
