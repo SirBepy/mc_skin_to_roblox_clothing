@@ -17,9 +17,17 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+
+      - name: Inject build info
+        run: |
+          BUILD_TIME=$(date -u +"%Y-%m-%d %H:%M:%S UTC")
+          PROJECT=$(basename "$GITHUB_REPOSITORY")
+          sed -i "s|BUILD_TIMESTAMP_PLACEHOLDER|$BUILD_TIME|g" index.html
+          sed -i "s|PROJECT_NAME_PLACEHOLDER|$PROJECT|g" index.html
+
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      - uses: actions/deploy-pages@v4
+        id: deployment

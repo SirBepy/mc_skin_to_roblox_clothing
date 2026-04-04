@@ -1,53 +1,33 @@
+<!-- TODO: one day consider stylized SVG title headers instead of plain markdown headings -->
+
+<img src="assets/images/favicon.png" width="48" alt="project icon" />
+
 # Minecraft to Roblox Skin Converter
 
-A simple web-based tool that converts Minecraft character skins into Roblox shirt and pants templates.
+> Browser-based tool that maps Minecraft character skin textures onto Roblox shirt and pants templates for direct upload.
 
-## Features
+![Deploy](https://github.com/SirBepy/mc_skin_to_roblox_clothing/actions/workflows/deploy.yml/badge.svg) ![Last Commit](https://img.shields.io/github/last-commit/SirBepy/mc_skin_to_roblox_clothing) ![HTML](https://img.shields.io/badge/HTML-E34F26?logo=html5&logoColor=white) ![CSS](https://img.shields.io/badge/CSS-1572B6?logo=css3&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
 
-- Upload your Minecraft skin (.png file)
-- Automatic conversion to Roblox shirt and pants templates
-- Download the generated templates to upload to Roblox
-- Option to show or hide the Roblox template guidelines
-- Support for both modern and legacy Minecraft skin formats
-
-## How to Use
-
-1. **Open the page**
-
-   - Go to https://sirbepy.github.io/mc_skin_to_roblox_clothing/
-
-2. **Upload your Minecraft skin**
-
-   - Click "Choose File" or the "Upload Minecraft Skin" button
-   - Select a Minecraft skin file (.png, 64x64 pixels)
-
-3. **View the preview**
-
-   - The original Minecraft skin will be displayed
-   - The converted Roblox templates will appear below
-
-4. **Download the templates**
-
-   - Click "Download Shirt Template" to save the shirt design
-   - Click "Download Pants Template" to save the pants design
-
-5. **Upload to Roblox**
-   - Go to the Roblox website and upload the templates to create your custom clothing
-
-## Technical Details
-
-This converter works by mapping regions from the Minecraft skin texture to the appropriate locations on the Roblox template. It handles the conversion of:
-
-- Character's torso (front, back, sides, top, bottom)
-- Arms (left and right, all sides)
-- Legs (left and right, all sides)
-
-The tool supports both the old-style Minecraft skins and the newer format with separate limb textures.
-
-## License
-
-This project is available under the MIT License.
+**Live:** https://sirbepy.github.io/mc_skin_to_roblox_clothing/
 
 ---
 
-Vibe coded with [Claude](https://claude.ai) 🧠✨
+## About
+
+A browser-based converter that takes a Minecraft character skin (.png) and generates matching Roblox shirt and pants clothing templates. Users upload a skin or fetch one by Minecraft username, and the tool outputs downloadable images ready to upload to Roblox. A built-in pixel editor lets you tweak the result before downloading.
+
+Minecraft and Roblox players often want to carry their character's look across both games. Existing tools required downloads or had poor UI. This tool does the conversion instantly in the browser with no server needed.
+
+The core conversion uses the HTML5 Canvas API to remap pixel regions from the Minecraft skin UV layout onto the Roblox template UV layout. It handles both the classic 64x32 skin format and the newer 64x64 format with mirrored limbs. The pixel editor is built on a separate canvas with zoom, undo/redo history, pencil and eyedropper tools, all implemented without any external libraries.
+
+---
+
+## How to run
+
+Open `index.html` in a browser.
+
+---
+
+## Project write-up
+
+See [PORTFOLIO.md](.portfolio-data/PORTFOLIO.md) for the full project write-up.

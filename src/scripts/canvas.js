@@ -3,14 +3,14 @@ import { elements } from './ui.js';
 
 export const canvases = {
   shirt: {
-    src: 'images/Template_Shirt.png',
+    src: 'assets/images/Template_Shirt.png',
     canvas: null,
     ctx: null,
     template: new Image(),
     skinOnlyCanvas: document.createElement('canvas'),
   },
   pants: {
-    src: 'images/Template_Pants.png',
+    src: 'assets/images/Template_Pants.png',
     canvas: null,
     ctx: null,
     template: new Image(),

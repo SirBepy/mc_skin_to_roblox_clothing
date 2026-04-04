@@ -1,0 +1,21 @@
+{
+  "name": "Minecraft to Roblox Skin Converter",
+  "short_name": "MC to Roblox",
+  "description": "Browser-based tool that maps Minecraft character skin textures onto Roblox shirt and pants templates for direct upload.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#16151f",
+  "theme_color": "#9d7dfc",
+  "icons": [
+    {
+      "src": "assets/images/favicon.png",
+      "sizes": "256x256",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/images/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

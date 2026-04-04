@@ -1,9 +1,9 @@
 body {
   font-family: var(--font-body, "Segoe UI", Tahoma, Geneva, Verdana, sans-serif);
-  color: var(--color-text);
   max-width: 900px;
   margin: 0 auto;
   padding: 20px;
+  color: var(--color-text, #333);
   display: flex;
   flex-direction: column;
   gap: 1em;
@@ -15,7 +15,7 @@ h1 {
 }
 
 .container {
-  background-color: var(--color-surface);
+  background-color: var(--color-surface, white);
   border-radius: var(--radius-card, 10px);
   padding: 20px;
   box-shadow: var(--shadow-card, 0 4px 6px rgba(0, 0, 0, 0.1));
@@ -25,7 +25,7 @@ h1 {
   text-align: center;
   padding: 30px;
   border: 2px dashed var(--color-border, #ccc);
-  border-radius: 5px;
+  border-radius: var(--radius-badge, 5px);
   max-width: 400px;
   margin-left: auto;
   margin-right: auto;
@@ -42,7 +42,7 @@ h1 {
   padding: 10px 20px;
   font-size: 16px;
   cursor: pointer;
-  border-radius: 5px;
+  border-radius: var(--radius-badge, 5px);
   transition: background-color 0.3s;
 }
 
@@ -124,9 +124,9 @@ canvas {
 }
 
 .instructions {
-  background-color: var(--color-surface, #f9f9f9);
+  background-color: var(--color-surface-alt, var(--color-surface, #f9f9f9));
   padding: 15px;
-  border-radius: 5px;
+  border-radius: var(--radius-badge, 5px);
   margin-bottom: 20px;
 }
 
@@ -152,7 +152,7 @@ canvas {
 #usernameInput {
   padding: 8px 12px;
   border: 1px solid var(--color-border, #ccc);
-  border-radius: 4px;
+  border-radius: var(--radius-badge, 4px);
   font-size: 14px;
   width: 200px;
   margin-right: 10px;
@@ -170,7 +170,7 @@ canvas {
 
 .character-type-section h3 {
   margin-bottom: 15px;
-  color: var(--color-text);
+  color: var(--color-text, #333);
 }
 
 .radio-group {
@@ -186,7 +186,7 @@ canvas {
   cursor: pointer;
   padding: 10px 15px;
   border: 2px solid var(--color-border, #ccc);
-  border-radius: 5px;
+  border-radius: var(--radius-badge, 5px);
   transition: all 0.3s;
 }
 
@@ -224,7 +224,7 @@ canvas {
   top: 0;
   width: 100%;
   height: 100vh;
-  background-color: var(--color-surface);
+  background-color: var(--color-surface, white);
   box-shadow: -2px 0 10px rgba(0, 0, 0, 0.2);
   transition: right 0.3s ease;
   z-index: 1000;
@@ -242,13 +242,13 @@ canvas {
   justify-content: space-between;
   align-items: center;
   padding: 20px;
-  background-color: var(--color-surface);
+  background-color: var(--color-surface, #f9f9f9);
   border-bottom: 2px solid var(--color-border, #ddd);
 }
 
 .editor-header h3 {
   margin: 0;
-  color: var(--color-text);
+  color: var(--color-text, #333);
 }
 
 .editor-tools {
@@ -256,7 +256,7 @@ canvas {
   display: flex;
   flex-direction: column;
   gap: 15px;
-  background-color: var(--color-surface);
+  background-color: var(--color-surface, #f9f9f9);
   border-bottom: 2px solid var(--color-border, #ddd);
 }
 
@@ -268,8 +268,8 @@ canvas {
 .tool-btn {
   padding: 10px 15px;
   border: 2px solid var(--color-border, #ccc);
-  background-color: var(--color-surface);
-  border-radius: 5px;
+  background-color: var(--color-surface, white);
+  border-radius: var(--radius-badge, 5px);
   cursor: pointer;
   font-size: 20px;
   transition: all 0.3s;
@@ -277,7 +277,7 @@ canvas {
 
 .tool-btn:hover {
   border-color: var(--color-primary, #ff7700);
-  background-color: var(--color-surface);
+  background-color: var(--color-surface, #fff5ee);
 }
 
 .tool-btn.active {
@@ -294,21 +294,21 @@ canvas {
 
 .color-picker-group label {
   font-weight: bold;
-  color: var(--color-text);
+  color: var(--color-text, #333);
 }
 
 #colorPicker {
   width: 50px;
   height: 35px;
   border: 2px solid var(--color-border, #ccc);
-  border-radius: 5px;
+  border-radius: var(--radius-badge, 5px);
   cursor: pointer;
 }
 
 #hexInput {
   padding: 8px;
   border: 2px solid var(--color-border, #ccc);
-  border-radius: 5px;
+  border-radius: var(--radius-badge, 5px);
   font-family: var(--font-mono, monospace);
   font-size: 14px;
   width: 100px;
@@ -330,7 +330,7 @@ canvas {
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: var(--color-surface);
+  background-color: var(--color-surface-alt, var(--color-surface, #e0e0e0));
   overflow: auto;
   position: relative;
 }

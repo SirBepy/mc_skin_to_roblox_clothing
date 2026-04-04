@@ -8,14 +8,20 @@
     <meta name="description" content="Convert Minecraft character skins into Roblox shirt and pants templates instantly in your browser.">
     <meta property="og:title" content="Minecraft to Roblox Skin Converter">
     <meta property="og:description" content="Convert Minecraft character skins into Roblox shirt and pants templates instantly in your browser.">
-    <meta property="og:image" content="src/favicon.png">
+    <meta property="og:image" content="assets/images/favicon.png">
+    <meta property="og:url" content="https://sirbepy.github.io/mc_skin_to_roblox_clothing/">
     <meta name="twitter:card" content="summary">
-    <link rel="icon" type="image/png" href="src/favicon.png">
-    <link rel="stylesheet" href="src/styles.css">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#9d7dfc">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sirbepy/bepy-project-init@main/styleguide.css">
+    <link rel="stylesheet" href="src/styles/styles.css">
 </head>
 
 <body>
-    <div class="container">
+    <div class="container card">
         <h1>Minecraft to Roblox Skin Converter</h1>
 
         <div class="instructions">
@@ -50,7 +56,7 @@
         </div>
 
         <div class="username-section">
-            <input type="text" id="usernameInput" placeholder="Enter Minecraft username">
+            <input type="text" id="usernameInput" class="input" placeholder="Enter Minecraft username">
             <button class="btn" id="fetchSkinBtn">Get Skin from Username</button>
             <p>- OR -</p>
         </div>
@@ -111,7 +117,7 @@
             <div class="color-picker-group">
                 <label>Color:</label>
                 <input type="color" id="colorPicker" value="#000000">
-                <input type="text" id="hexInput" value="#000000" maxlength="7" placeholder="#000000">
+                <input type="text" id="hexInput" class="input" value="#000000" maxlength="7" placeholder="#000000">
             </div>
 
             <div class="undo-redo-group">
@@ -127,7 +133,8 @@
         </div>
     </div>
 
-    <script type="module" src="assets/scripts/index.js"></script>
+    <script type="module" src="src/scripts/index.js"></script>
+    <script>if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/sw.js'); }</script>
     <!-- Settings widget - comment out to disable -->
     <script src="https://cdn.jsdelivr.net/gh/sirbepy/bepy-project-init@main/widget/settings.js"></script>
     <!-- Animated background. To disable: set window.BEPY_BACKGROUND = false before this tag. To use a custom SVG: set window.BEPY_BG_PATTERN = 'your-pattern.svg' before this tag. -->

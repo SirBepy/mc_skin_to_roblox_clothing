@@ -2,8 +2,8 @@ export const config = {
   templates: {
     width: 585,
     height: 559,
-    shirtPath: 'images/Template_Shirt.png',
-    pantsPath: 'images/Template_Pants.png',
+    shirtPath: 'assets/images/Template_Shirt.png',
+    pantsPath: 'assets/images/Template_Pants.png',
   },
 
   skinFormats: [
