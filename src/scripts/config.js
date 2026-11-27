@@ -83,36 +83,42 @@ export const config = {
               label: 'LL',
               drawRegion: { x: 506, y: 355, w: 64, h: 128 },
               skinMap: { x: 32, y: 52, w: 4, h: 12 },
+              typeOverrides: { bedrock: { skinMap: null, mirrorFromIfOld: 'right_arm_r' } },
               mirrorFromIfOld: 'right_arm_l',
             },
             left_arm_b: {
               label: 'LB',
               drawRegion: { x: 308, y: 355, w: 64, h: 128 },
               skinMap: { x: 36, y: 52, w: 4, h: 12 },
+              typeOverrides: { bedrock: { skinMap: null, mirrorFromIfOld: 'right_arm_b' } },
               mirrorFromIfOld: 'right_arm_b',
             },
             left_arm_r: {
               label: 'LR',
               drawRegion: { x: 374, y: 355, w: 64, h: 128 },
               skinMap: { x: 40, y: 52, w: 4, h: 12 },
+              typeOverrides: { bedrock: { skinMap: null, mirrorFromIfOld: 'right_arm_l' } },
               mirrorFromIfOld: 'right_arm_r',
             },
             left_arm_f: {
               label: 'LF',
               drawRegion: { x: 440, y: 355, w: 64, h: 128 },
               skinMap: { x: 44, y: 52, w: 4, h: 12 },
+              typeOverrides: { bedrock: { skinMap: null, mirrorFromIfOld: 'right_arm_f' } },
               mirrorFromIfOld: 'right_arm_f',
             },
             left_arm_u: {
               label: 'LU',
               drawRegion: { x: 308, y: 289, w: 64, h: 64 },
               skinMap: { x: 36, y: 48, w: 4, h: 4 },
+              typeOverrides: { bedrock: { skinMap: null, mirrorFromIfOld: 'right_arm_u' } },
               mirrorFromIfOld: 'right_arm_u',
             },
             left_arm_d: {
               label: 'LD',
               drawRegion: { x: 308, y: 485, w: 64, h: 64 },
               skinMap: { x: 40, y: 48, w: 4, h: 4 },
+              typeOverrides: { bedrock: { skinMap: null, mirrorFromIfOld: 'right_arm_d' } },
               mirrorFromIfOld: 'right_arm_d',
             },
           },
@@ -229,6 +235,7 @@ export const config = {
               drawRegion: { x: 231, y: 204, w: 128, h: 64 },
               skinMap: { x: 28, y: 16, w: 8, h: 4 },
               flipAxis: 'y',
+              typeOverrides: { lce: { flipAxis: null } },
             },
 
             right_arm_l: {
@@ -260,12 +267,13 @@ export const config = {
               label: 'RD',
               drawRegion: { x: 217, y: 485, w: 64, h: 64 },
               skinMap: { x: 48, y: 16, w: 4, h: 4 },
+              typeOverrides: { lce: { flipAxis: 'y' } },
             },
 
             left_arm_l: {
               label: 'LL',
               drawRegion: { x: 506, y: 355, w: 64, h: 128 },
-              mirrorFromIfOld: 'right_arm_l',
+              mirrorFromIfOld: 'right_arm_r',
             },
             left_arm_b: {
               label: 'LB',
@@ -275,7 +283,7 @@ export const config = {
             left_arm_r: {
               label: 'LR',
               drawRegion: { x: 374, y: 355, w: 64, h: 128 },
-              mirrorFromIfOld: 'right_arm_r',
+              mirrorFromIfOld: 'right_arm_l',
             },
             left_arm_f: {
               label: 'LF',
@@ -291,6 +299,7 @@ export const config = {
               label: 'LD',
               drawRegion: { x: 308, y: 485, w: 64, h: 64 },
               mirrorFromIfOld: 'right_arm_d',
+              typeOverrides: { lce: { flipAxis: 'y' } },
             },
           },
         },
@@ -330,7 +339,7 @@ export const config = {
             left_leg_l: {
               label: 'LL',
               drawRegion: { x: 506, y: 355, w: 64, h: 128 },
-              mirrorFromIfOld: 'right_leg_l',
+              mirrorFromIfOld: 'right_leg_r',
             },
             left_leg_b: {
               label: 'LB',
@@ -340,7 +349,7 @@ export const config = {
             left_leg_r: {
               label: 'LR',
               drawRegion: { x: 374, y: 355, w: 64, h: 128 },
-              mirrorFromIfOld: 'right_leg_r',
+              mirrorFromIfOld: 'right_leg_l',
             },
             left_leg_f: {
               label: 'LF',

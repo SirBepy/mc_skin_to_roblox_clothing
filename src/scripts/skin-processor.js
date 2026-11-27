@@ -1,6 +1,6 @@
 import { canvases, drawTemplate, addLabels } from './canvas.js';
 import { createMirroredImage, createFlippedImage, createWidenedImage } from './utils.js';
-import { getSelectedCharacterType } from './ui.js';
+import { getSelectedCharacterType, getSelectedSkinType } from './ui.js';
 
 export function checkForNewSkinFormat(skinImg, skinConfig) {
   if (skinConfig.skinImageSize.height === 32) return false;
@@ -34,111 +34,44 @@ export function processMinecraftSkin(skinImg, skinConfig) {
   });
 }
 
-function drawSkinRegion(ctx, skinImg, region, hasNewFormat, allRegions) {
+function drawSkinRegion(ctx, skinImg, baseRegion, hasNewFormat, allRegions) {
+  // Per-edition differences are declared in config as `typeOverrides: { bedrock: {...}, lce: {...} }`
+  // on a region and replace its skinMap/flipAxis/mirrorFromIfOld for that edition.
+  const region = { ...baseRegion, ...baseRegion.typeOverrides?.[getSelectedSkinType()] };
   const { drawRegion, skinMap, mirrorFromIfOld, flipAxis } = region;
-  const characterType = getSelectedCharacterType();
-  const isDefaultCharacter = characterType === 'default';
+  const isDefaultCharacter = getSelectedCharacterType() === 'default';
 
-  if (!skinMap && mirrorFromIfOld) {
-    const mirrorRegion = allRegions[mirrorFromIfOld];
-    const mirrorSkinMap = mirrorRegion.skinMap;
+  // A missing skinMap or an old-format skin means the region is the mirror of another region.
+  const isMirrored = mirrorFromIfOld && (!skinMap || !hasNewFormat);
+  const sourceMap = isMirrored ? allRegions[mirrorFromIfOld].skinMap : skinMap;
+  if (!sourceMap) return;
 
-    let mirroredCanvas = createMirroredImage(
-      skinImg,
-      mirrorSkinMap.x,
-      mirrorSkinMap.y,
-      mirrorSkinMap.w,
-      mirrorSkinMap.h
-    );
+  let source = skinImg;
+  let sourceX = sourceMap.x;
+  let sourceY = sourceMap.y;
+  const { w, h } = sourceMap;
 
-    // Widen the mirrored image if needed for default character
-    if (isDefaultCharacter && (mirrorSkinMap.w === 4 || mirrorSkinMap.w === 8)) {
-      mirroredCanvas = createWidenedImage(mirroredCanvas, 0, 0, mirrorSkinMap.w, mirrorSkinMap.h);
-    }
-
-    const finalWidth = isDefaultCharacter && (mirrorSkinMap.w === 4 || mirrorSkinMap.w === 8) ? mirrorSkinMap.w + 2 : mirrorSkinMap.w;
-
-    ctx.drawImage(
-      mirroredCanvas,
-      0,
-      0,
-      finalWidth,
-      mirrorSkinMap.h,
-      drawRegion.x,
-      drawRegion.y,
-      drawRegion.w,
-      drawRegion.h
-    );
-  } else if (!hasNewFormat && mirrorFromIfOld) {
-    const mirrorRegion = allRegions[mirrorFromIfOld];
-    const mirrorSkinMap = mirrorRegion.skinMap;
-
-    let mirroredCanvas = createMirroredImage(
-      skinImg,
-      mirrorSkinMap.x,
-      mirrorSkinMap.y,
-      mirrorSkinMap.w,
-      mirrorSkinMap.h
-    );
-
-    // Widen the mirrored image if needed for default character
-    if (isDefaultCharacter && (mirrorSkinMap.w === 4 || mirrorSkinMap.w === 8)) {
-      mirroredCanvas = createWidenedImage(mirroredCanvas, 0, 0, mirrorSkinMap.w, mirrorSkinMap.h);
-    }
-
-    const finalWidth = isDefaultCharacter && (mirrorSkinMap.w === 4 || mirrorSkinMap.w === 8) ? mirrorSkinMap.w + 2 : mirrorSkinMap.w;
-
-    ctx.drawImage(
-      mirroredCanvas,
-      0,
-      0,
-      finalWidth,
-      mirrorSkinMap.h,
-      drawRegion.x,
-      drawRegion.y,
-      drawRegion.w,
-      drawRegion.h
-    );
-  } else if (flipAxis && skinMap) {
-    let flippedCanvas = createFlippedImage(skinImg, skinMap.x, skinMap.y, skinMap.w, skinMap.h, flipAxis);
-
-    // Widen the flipped image if needed for default character
-    if (isDefaultCharacter && (skinMap.w === 4 || skinMap.w === 8)) {
-      flippedCanvas = createWidenedImage(flippedCanvas, 0, 0, skinMap.w, skinMap.h);
-    }
-
-    const finalWidth = isDefaultCharacter && (skinMap.w === 4 || skinMap.w === 8) ? skinMap.w + 2 : skinMap.w;
-
-    ctx.drawImage(flippedCanvas, 0, 0, finalWidth, skinMap.h, drawRegion.x, drawRegion.y, drawRegion.w, drawRegion.h);
-  } else if (skinMap) {
-    // For default character, widen regions with width of 4 or 8
-    if (isDefaultCharacter && (skinMap.w === 4 || skinMap.w === 8)) {
-      const widenedCanvas = createWidenedImage(skinImg, skinMap.x, skinMap.y, skinMap.w, skinMap.h);
-      ctx.drawImage(
-        widenedCanvas,
-        0,
-        0,
-        skinMap.w + 2,
-        skinMap.h,
-        drawRegion.x,
-        drawRegion.y,
-        drawRegion.w,
-        drawRegion.h
-      );
-    } else {
-      ctx.drawImage(
-        skinImg,
-        skinMap.x,
-        skinMap.y,
-        skinMap.w,
-        skinMap.h,
-        drawRegion.x,
-        drawRegion.y,
-        drawRegion.w,
-        drawRegion.h
-      );
-    }
+  if (isMirrored) {
+    source = createMirroredImage(skinImg, sourceX, sourceY, w, h);
+    sourceX = 0;
+    sourceY = 0;
   }
+
+  if (flipAxis) {
+    source = createFlippedImage(source, sourceX, sourceY, w, h, flipAxis);
+    sourceX = 0;
+    sourceY = 0;
+  }
+
+  // Widen the narrow faces for the default character
+  const shouldWiden = isDefaultCharacter && (w === 4 || w === 8);
+  if (shouldWiden) {
+    source = createWidenedImage(source, sourceX, sourceY, w, h);
+    sourceX = 0;
+    sourceY = 0;
+  }
+
+  ctx.drawImage(source, sourceX, sourceY, shouldWiden ? w + 2 : w, h, drawRegion.x, drawRegion.y, drawRegion.w, drawRegion.h);
 }
 
 function createGarmentTemplate(skinImg, garmentType, hasNewFormat, ctx, skinConfig) {

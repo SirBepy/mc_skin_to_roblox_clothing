@@ -15,6 +15,7 @@ export const elements = {
   showTemplateCheckbox: document.getElementById('show_roblox_template'),
   steveCharacterRadio: document.getElementById('steveCharacter'),
   defaultCharacterRadio: document.getElementById('defaultCharacter'),
+  skinTypeRadios: document.querySelectorAll('input[name="skinType"]'),
   // Pixel Editor elements
   editShirtBtn: document.getElementById('editShirtBtn'),
   editPantsBtn: document.getElementById('editPantsBtn'),
@@ -49,6 +50,16 @@ export function downloadCanvas(filename, canvas) {
   link.download = filename;
   link.href = canvas.toDataURL('image/png');
   link.click();
+}
+
+export function getSelectedSkinType() {
+  return [...elements.skinTypeRadios].find((radio) => radio.checked).value;
+}
+
+export function setSelectedSkinType(skinType) {
+  elements.skinTypeRadios.forEach((radio) => {
+    radio.checked = radio.value === skinType;
+  });
 }
 
 export function getSelectedCharacterType() {

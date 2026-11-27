@@ -1,5 +1,5 @@
 import { config } from './config.js';
-import { elements, showSpinner, hideSpinner, showError } from './ui.js';
+import { elements, showSpinner, hideSpinner, showError, getSelectedSkinType, setSelectedSkinType } from './ui.js';
 import { processMinecraftSkin } from './skin-processor.js';
 
 // Store current skin data for re-processing when character type changes
@@ -16,6 +16,16 @@ function getConfigForSkin(width, height) {
   }
 
   return matchingFormat;
+}
+
+// A skin PNG has no edition marker; only the 64x32 size is a reliable hint (LCE era).
+// A 64x64 upload only undoes an LCE preselect, so a manual Java/Bedrock pick survives.
+function preselectSkinTypeFromSize(skinConfig) {
+  if (skinConfig.skinImageSize.height === 32) {
+    setSelectedSkinType('lce');
+  } else if (getSelectedSkinType() === 'lce') {
+    setSelectedSkinType('java');
+  }
 }
 
 export function reprocessCurrentSkin() {
@@ -56,6 +66,7 @@ function loadImageFromData(dataUrl) {
   img.onload = function () {
     try {
       const skinConfig = getConfigForSkin(img.width, img.height);
+      preselectSkinTypeFromSize(skinConfig);
 
       // Store current skin data for re-processing
       currentSkinImg = img;
@@ -151,6 +162,7 @@ async function fetchSkinFromUsername(username) {
     img.onload = function () {
       try {
         const skinConfig = getConfigForSkin(img.width, img.height);
+        preselectSkinTypeFromSize(skinConfig);
 
         // Store current skin data for re-processing
         currentSkinImg = img;

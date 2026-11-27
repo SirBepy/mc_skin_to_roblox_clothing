@@ -33,6 +33,10 @@ function setupCharacterTypeChange() {
   });
 }
 
+function setupSkinTypeChange() {
+  elements.skinTypeRadios.forEach((radio) => radio.addEventListener('change', reprocessCurrentSkin));
+}
+
 function init() {
   initCanvases();
   loadTemplates();
@@ -41,6 +45,7 @@ function init() {
   setupDragAndDrop();
   setupUsernameFeature();
   setupCharacterTypeChange();
+  setupSkinTypeChange();
   initPixelEditor();
 }
 
