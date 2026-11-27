@@ -2,7 +2,7 @@ import { config } from './config.js';
 import { elements, showSpinner, hideSpinner, showError, getSelectedSkinType, setSelectedSkinType } from './ui.js';
 import { processMinecraftSkin } from './skin-processor.js';
 
-// Store current skin data for re-processing when character type changes
+// Store current skin data for re-processing when character type or skin type changes
 let currentSkinImg = null;
 let currentSkinConfig = null;
 
